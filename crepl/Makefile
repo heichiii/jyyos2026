@@ -1,6 +1,6 @@
 NAME := $(notdir $(CURDIR))
 export MODULE := M4
 
-LDLIBS += -ldl
+LDLIBS += -ldl -lreadline
 
 include ../oslab.mk

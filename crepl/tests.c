@@ -25,6 +25,17 @@ UnitTest(test_compile_invalid_syntax) {
     tk_assert(result == false, "Should fail on syntax error");
 }
 
+UnitTest(test_reject_global_before_same_name_function) {
+    tk_assert(!compile_and_load_function("int test_symbol = 1;"),
+              "Should reject a global variable");
+    tk_assert(compile_and_load_function("int test_symbol(void) { return 2; }"),
+              "Should accept a function whose name matched the rejected variable");
+
+    int value;
+    tk_assert(evaluate_expression("test_symbol()", &value) && value == 2,
+              "Should call the function after rejecting the variable");
+}
+
 UnitTest(test_evaluate_simple_constant) {
     int result_value;
     bool result = evaluate_expression("42", &result_value);
